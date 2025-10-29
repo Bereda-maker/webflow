@@ -1,0 +1,1 @@
+This project showcases my expertise as a Webflow Designer and Developer. It includes responsive layouts, interactive components, and custom animations built for modern web experiences. The code and design reflect best practices in accessibility, performance, and scalability.
