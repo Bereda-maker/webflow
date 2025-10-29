@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bereda Wako — Webflow Developer & Digital Experience Architect</title>
+<meta name="description" content="Bereda Wako — Webflow Developer & Digital Experience Architect building interactive, high-performance websites and creative digital experiences.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --bg:#090915;
+  --card:#121223;
+  --muted:#aaaaaa;
+  --accent:#FFD700;
+  --accent2:#00bfff;
+  --accent3:#9b59b6;
+  --radius:16px;
+  --max-width:1150px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;scroll-behavior:smooth;font-family:'Inter',sans-serif;background:var(--bg);color:#fff;line-height:1.7;overflow-x:hidden;}
+
+h1,h2,h3{font-family:'Montserrat',sans-serif;}
+h2{text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:25px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;color:transparent;font-weight:900;}
+.muted{color:var(--muted);}
+.icon-list-item{display:flex;align-items:center;margin-bottom:15px;gap:15px;}
+.icon-list-item i{color:var(--accent);font-size:1.2rem;}
+
+/* Header */
+header{position:fixed;top:0;left:0;width:100%;background:rgba(9,9,21,0.9);backdrop-filter:blur(12px);z-index:999;box-shadow:0 0 25px rgba(0,0,0,0.4);}
+.nav{max-width:var(--max-width);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:20px;}
+.logo{font-weight:900;font-size:1.5rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent;letter-spacing:1px;transition:all 0.4s;}
+.logo:hover{text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);}
+.tag{color:var(--muted);font-weight:600;font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;}
+nav ul{display:flex;list-style:none;gap:25px;transition:all 0.3s ease;}
+nav a{color:#fff;text-decoration:none;font-weight:600;transition:color 0.3s;}
+nav a:hover,nav a.active{color:var(--accent2);text-shadow: 0 0 8px rgba(0, 191, 255, 0.6);}
+.hamburger{display:none;background:none;border:none;color:var(--accent2);font-size:1.6rem;cursor:pointer;}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:40px;padding:120px 20px 60px;max-width:var(--max-width);margin:auto;background: radial-gradient(circle at 10% 10%, var(--accent2) 0%, var(--bg) 65%);background-size: 200% 200%;animation: backgroundShift 25s infinite alternate ease-in-out;}
+@keyframes backgroundShift {0%{background-position:0% 0%;}50%{background-position:50% 50%;}100%{background-position:100% 100%;}}
+.hero-text{flex:1;min-width:280px;animation:fadeInUp 1s forwards 0.3s;opacity:0;transform:translateY(20px);}
+@keyframes fadeInUp{to{opacity:1;transform:translateY(0);}}
+.hero-text h1{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:20px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent;font-weight:900;line-height:1.2;}
+.hero-text p{color:var(--muted);margin-bottom:30px;font-size:1.15rem;}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;color:#000;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;transition:all 0.5s cubic-bezier(.25,.8,.25,1);border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.btn:hover{background-position:right center;transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,191,255,0.4);}
+.hero-card{flex:1;min-width:280px;max-width:360px;background:var(--card);border-radius:var(--radius);padding:30px;text-align:center;box-shadow:0 0 40px rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.1);transition:all 0.5s;}
+.hero-card:hover{transform:scale(1.02);box-shadow:0 0 50px rgba(0,191,255,0.4),0 0 20px rgba(255,215,0,0.2);}
+.avatar{height:280px;border-radius:12px;background:url('be.jpg') center/cover;margin-bottom:20px;border:3px solid var(--accent2);transition:border-color 0.4s;}
+.hero-card:hover .avatar { border-color: var(--accent); }
+.skills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.chip{background:rgba(255,255,255,0.08);padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:600;font-size:0.9rem;transition:all 0.3s;}
+.chip:hover{background:var(--accent);color:var(--bg);transform:scale(1.05);box-shadow:0 0 15px rgba(255,215,0,0.7);}
+
+/* Sections */
+section{padding:100px 20px;max-width:var(--max-width);margin:auto;}
+section:nth-child(even){background:var(--card);}
+.about-content{display:flex;flex-wrap:wrap;align-items:center;gap:50px;border-radius:var(--radius);padding:30px;background:var(--card);box-shadow:0 0 20px rgba(0,0,0,0.4);}
+.about-photo-card{flex:1;min-width:280px;text-align:center;}
+.about-avatar{height:280px;border-radius:12px;background:url('b.jpg') center/cover;margin-bottom:16px;box-shadow:0 5px 20px rgba(0,191,255,0.2);}
+.about-text{flex:2;min-width:280px;}
+.webflow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+.webflow-card{background:var(--bg);padding:25px;border-radius:var(--radius);border-left:4px solid var(--accent);box-shadow:0 5px 25px rgba(0,0,0,0.5);transition:all 0.4s;}
+.webflow-card:hover{transform:translateY(-8px);box-shadow:0 15px 40px rgba(0,191,255,0.2);}
+.webflow-card h3{font-size:1.4rem;margin-bottom:10px;display:flex;align-items:center;gap:10px;color:var(--accent2);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+.project{background:var(--bg);padding:18px;border-radius:12px;border:1px solid rgba(255,215,0,0.1);transition:all 0.4s;}
+.project:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 30px rgba(255,215,0,0.2);}
+.thumb{height:220px;border-radius:8px;background-size:cover;background-position:center;margin-bottom:15px;}
+.project h3{font-size:1.3rem;margin-bottom:5px;color:#fff;}
+.divider{width:80%;height:1px;background:linear-gradient(90deg, transparent, var(--accent2), transparent);margin:80px auto;border-radius:2px;}
+.contact-grid{display:grid;grid-template-columns:1fr minmax(280px,1fr);gap:40px;align-items:start;}
+form{display:flex;flex-direction:column;gap:15px;}
+input,textarea{background:var(--card);border:1px solid rgba(255,255,255,0.1);padding:14px;border-radius:8px;color:#fff;transition:all 0.3s;}
+textarea{min-height:140px;resize:vertical;}
+input:focus,textarea:focus{background:rgba(0,191,255,0.05);border-color:var(--accent2);outline:none;box-shadow:0 0 10px rgba(0,191,255,0.3);}
+footer{text-align:center;padding:50px 20px;background:#090915;color:var(--muted);border-top:1px solid rgba(255,255,255,0.05);}
+footer a{margin:0 12px;color:var(--muted);font-size:1.4rem;transition:color 0.3s;}
+footer a:hover{color:var(--accent);transform:translateY(-2px);display:inline-block;}
+
+/* Mobile */
+@media(max-width:768px){
+  .hamburger{display:block;}
+  nav ul{display:flex;flex-direction:column;position:fixed;top:0;right:-100%;width:250px;height:100vh;background:var(--card);padding:60px 20px;gap:25px;transition:all 0.4s;z-index:998;}
+  nav ul.open{right:0;}
+  .contact-grid{grid-template-columns:1fr;}
+  .hero,.about-content{flex-direction:column;text-align:center;}
+  .hero-text,.about-text{min-width:100%;}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <div>
+      <div class="logo">BEREDA WAKO</div>
+      <div class="tag">Digital Architecture</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#webflow">Expertise</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#contact">Connect</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h1>Crafting Interactive Digital Experiences</h1>
+    <p>I'm <strong>Bereda Wako</strong>, a Digital Experience Architect & Webflow Developer focused on engineering responsive, high-performance websites with clean CMS logic, custom motion, and brand-aligned design systems.</p>
+    <a href="#webflow" class="btn">View My Expertise <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-card">
+    <div class="avatar"></div>
+    <h3>Bereda Wako</h3>
+    <p class="muted">Webflow Developer / Designer</p>
+    <div class="skills">
+      <span class="chip">Webflow</span>
+      <span class="chip">CMS Logic</span>
+      <span class="chip">Interactions</span>
+      <span class="chip">Figma-to-Webflow</span>
+      <span class="chip">SEO-Optimization</span>
+    </div>
+    <a href="#contact" class="btn">Start a Project</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Architecting the Web</h2>
+  <div class="about-content">
+    <div class="about-photo-card">
+      <div class="about-avatar"></div>
+      <h3>Bereda Wako</h3>
+      <p class="muted">Hawassa, Ethiopia</p>
+    </div>
+    <div class="about-text">
+      <p>I’m passionate about blending <strong>motion, storytelling, and clean structure</strong> to create sites that don't just look good—they perform exceptionally well.</p>
+      <div class="icon-list-item"><i class="fas fa-check-circle"></i><span><strong>Pixel-Perfect Conversions:</strong> Translating Figma/Sketch files into high-fidelity Webflow builds.</span></div>
+      <div class="icon-list-item"><i class="fas fa-check-circle"></i><span><strong>Scalable CMS Architecture:</strong> Reusable, modular content structures for client maintenance.</span></div>
+      <div class="icon-list-item"><i class="fas fa-check-circle"></i><span><strong>Performance-First:</strong> Fast load times and excellent SEO on all devices.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="webflow">
+  <h2>Webflow Expertise</h2>
+  <div class="webflow-grid">
+    <div class="webflow-card"><h3><i class="fas fa-magic"></i> High-Fidelity Conversion</h3><p class="muted">Pixel-perfect transformation of design files into responsive Webflow projects.</p></div>
+    <div class="webflow-card"><h3><i class="fas fa-code-branch"></i> Advanced Interactions & Motion</h3><p class="muted">Custom IX2.0 animations, scroll effects, and Lottie for engagement.</p></div>
+    <div class="webflow-card"><h3><i class="fas fa-database"></i> Custom CMS Architecture</h3><p class="muted">Reusable CMS structures for blogs, case studies, and e-commerce.</p></div>
+    <div class="webflow-card"><h3><i class="fas fa-tachometer-alt"></i> Speed & SEO Optimization</h3><p class="muted">Optimized structure, images, and custom code for top performance.</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Featured Projects</h2>
+  <div class="projects-grid">
+    <a href="https://bereda-maker.github.io/berish/"><div class="project"><div class="thumb" style="background-image:url('beri.jpg')"></div><h3>Dynamic E-Commerce</h3><p class="muted">Webflow shop with product grids, payment integration, and animations.</p></div></a>
+    <a href="https://bereda-maker.github.io/bereda-wako-portfolio/portfolio/"><div class="project"><div class="thumb" style="background-image:url('bere.jpg')"></div><h3>Interactive Portfolio</h3><p class="muted">Personal showcase with advanced grid layouts and filtering.</p></div></a>
+   <a href="https://bereda-maker.github.io/blog-cms/"><div class="project"><div class="thumb" style="background-image:url('blog.jpg')"></div><h3>Blog CMS</h3><p class="muted">Scalable content platform with multiple CMS collections.</p></div></a>
+<a href="https://bereda-maker.github.io/game/Berigame/dashboard.html">
+  <div class="project">
+    <div class="thumb" style="background-image:url('game.jpg')"></div>
+    <h3>Gaming Platform</h3>
+    <p class="muted">Interactive web-based game with dashboards, player stats, and dynamic gameplay features.</p>
+  </div>
+</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <h2>Let's Connect</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="muted" style="margin-bottom: 25px;">Ready to elevate your digital presence? Send a message or reach out directly.</p>
+      <div class="icon-list-item"><i class="fas fa-envelope"></i><span><strong>Email:</strong> beriwako56@gmail.com</span></div>
+      <div class="icon-list-item"><i class="fas fa-phone"></i><span><strong>Phone:</strong> +251 970737441</span></div>
+    </div>
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="d3f3c7d5-1af5-4a2d-95a0-b73ebeb4f8b1">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Work Email" required>
+      <textarea name="message" placeholder="What is your Webflow project brief?" required></textarea>
+      <button type="submit" class="btn">Send Message <i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Bereda Wako — Webflow Digital Architect</p>
+  <div style="margin-top:15px;">
+    <a href="https://github.com/Bereda-maker/" aria-label="Github"><i class="fab fa-github"></i></a>
+    <a href="mailto:beriwako56@gmail.com" aria-label="Gmail"><i class="fas fa-envelope"></i></a>
+    <a href="https://t.me/beriwako" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+  </div>
+</footer>
+
+<script>
+const hamburger=document.querySelector('.hamburger');
+const navMenu=document.querySelector('nav ul');
+hamburger.addEventListener('click',()=>navMenu.classList.toggle('open'));
+document.querySelectorAll('nav ul li a').forEach(link=>{
+  link.addEventListener('click',()=>{if(window.innerWidth<=768)navMenu.classList.remove('open');});
+});
+</script>
+</body>
+</html>
